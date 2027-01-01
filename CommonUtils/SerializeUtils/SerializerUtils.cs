@@ -59,7 +59,7 @@ namespace CommonUtils.SerializeUtils
             return MessagePackSerializer.Serialize(origin);
         }
 
-        public static readonly MessagePackSerializerOptions MpLz4BOptions = MessagePackSerializerOptions.Standard.WithCompression(MessagePackCompression.Lz4Block);
+        public static readonly MessagePackSerializerOptions MpLz4BOptions = MessagePackSerializerOptions.Default.WithLz4Block();
 
         /// <summary>
         /// MessagePack LZ4Block 压缩序列化
@@ -73,7 +73,7 @@ namespace CommonUtils.SerializeUtils
             return MessagePackSerializer.Serialize(origin, MpLz4BOptions);
         }
 
-        public static readonly MessagePackSerializerOptions MpLz4BaOptions = MessagePackSerializerOptions.Standard.WithCompression(MessagePackCompression.Lz4BlockArray);
+        public static readonly MessagePackSerializerOptions MpLz4BaOptions = MessagePackSerializerOptions.Default.WithLz4BlockArray();
 
         /// <summary>
         /// MessagePack LZ4BlockArray 压缩序列化

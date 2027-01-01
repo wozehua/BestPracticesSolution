@@ -42,7 +42,7 @@ namespace Web.Api.Controllers
         {
             return await _hybridCache.GetOrCreateAsync(
               $"{name}-{id}", // Unique key to the cache entry
-              async cancel => await GetDataFromTheSourceAsync(name, id, cancel),
+              async cancel => await GetDataFromTheSourceAsync(name, id),
               new HybridCacheEntryOptions
               {
                   LocalCacheExpiration=TimeSpan.FromMinutes(5),
@@ -54,13 +54,12 @@ namespace Web.Api.Controllers
         }
 
         [NonAction]
-        public async Task<string> GetDataFromTheSourceAsync(string name, int id, CancellationToken token)
+        public async Task<string> GetDataFromTheSourceAsync(string name, int id)
         {
             // Placeholder for retrieving data from a real backing store (database, HTTP API, etc.).
             // A real implementation would await that call; this stub returns synchronously,
             // so it intentionally has no await (and produces compiler warning CS1998).
             string someInfo = $"someinfo-{name}-{id}";
-            //token.Cancel(100);
             return someInfo;
         }
     }

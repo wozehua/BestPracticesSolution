@@ -18,16 +18,17 @@ using 序列化协议性能对比Benchmarks;
 
 
 #if Seria
-BenchmarkRunner.Run(typeof(SerializerPerformance));
+BenchmarkRunner.Run<SerializerPerformance>();
 #endif
 #if DeSeria
-BenchmarkRunner.Run(typeof(DeserializerPerformance));
+BenchmarkRunner.Run<DeserializerPerformance>();
 #endif
-Console.WriteLine($"TextJson:{Encoding.UTF8.GetBytes(SerializerPerformance.TextJsonSerializer()).Length / 1024.0:F}KB");
-Console.WriteLine($"ProtoBufDotNet:{SerializerPerformance.ProtoBufDotNet() / 1024.0:F}KB");
-Console.WriteLine($"GoogleProtobuf:{SerializerPerformance.GoogleProtobuf() / 1024.0:F}KB");
-Console.WriteLine($"MessagePack:{SerializerPerformance.MessagePack() / 1024.0:F}KB");
-Console.WriteLine($"MessagePackLz4Block:{SerializerPerformance.MessagePackLz4Block() / 1024.0:F}KB");
-Console.WriteLine($"MessagePackLz4BlockArray:{SerializerPerformance.MessagePackLz4BlockArray() / 1024.0:F}KB");
-Console.WriteLine($"MemoryPack:{SerializerPerformance.MemoryPack() / 1024.0:F}KB");
-Console.WriteLine($"MemoryPackBrotli:{SerializerPerformance.MemoryPackBrotli() / 1024.0:F}KB");
+var serializerPerformance = new SerializerPerformance();
+Console.WriteLine($"TextJson:{Encoding.UTF8.GetBytes(serializerPerformance.TextJsonSerializer()).Length / 1024.0:F}KB");
+Console.WriteLine($"ProtoBufDotNet:{serializerPerformance.ProtoBufDotNet() / 1024.0:F}KB");
+Console.WriteLine($"GoogleProtobuf:{serializerPerformance.GoogleProtobuf() / 1024.0:F}KB");
+Console.WriteLine($"MessagePack:{serializerPerformance.MessagePack() / 1024.0:F}KB");
+Console.WriteLine($"MessagePackLz4Block:{serializerPerformance.MessagePackLz4Block() / 1024.0:F}KB");
+Console.WriteLine($"MessagePackLz4BlockArray:{serializerPerformance.MessagePackLz4BlockArray() / 1024.0:F}KB");
+Console.WriteLine($"MemoryPack:{serializerPerformance.MemoryPack() / 1024.0:F}KB");
+Console.WriteLine($"MemoryPackBrotli:{serializerPerformance.MemoryPackBrotli() / 1024.0:F}KB");

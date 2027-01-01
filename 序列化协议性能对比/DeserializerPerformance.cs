@@ -21,7 +21,8 @@ namespace 序列化协议性能对比Benchmarks
     [RPlotExporter]
     [MemoryDiagnoser]
     [Orderer(SummaryOrderPolicy.FastestToSlowest)]
-    public static class DeserializerPerformance
+#pragma warning disable CA1822 // BenchmarkDotNet benchmark methods intentionally remain instance methods.
+    public class DeserializerPerformance
     {
         private static readonly string RawJson = SerializerUtils.TextJsonSerializer(TestData.Origin);
         private static readonly byte[] RawGoogleProtobuf = SerializerUtils.GoogleProtobuf(TestData.OriginProto);
@@ -39,49 +40,49 @@ namespace 序列化协议性能对比Benchmarks
         /// 作为基准测试的基线（Baseline = true），其他序列化方法的性能将与此进行对比
         /// </returns>
         [Benchmark(Baseline = true)]
-        public static DemoClass[] TextJsonDeserialize()
+        public DemoClass[] TextJsonDeserialize()
         {
             return JsonSerializer.Deserialize<DemoClass[]>(RawJson)!;
         }
 
         [Benchmark]
-        public static DemoClassArrayProto GoogleProtobuf()
+        public DemoClassArrayProto GoogleProtobuf()
         {
             return DemoClassArrayProto.Parser.ParseFrom(RawGoogleProtobuf);
         }
 
         [Benchmark]
-        public static DemoClass[] ProtobufDotNet()
+        public DemoClass[] ProtobufDotNet()
         {
             using var stream = new MemoryStream(RawGoogleProtobuf);
             return Serializer.Deserialize<DemoClass[]>(stream);
         }
         [Benchmark]
-        public static DemoClass[] MessagePack()
+        public DemoClass[] MessagePack()
         {
             return MessagePackSerializer.Deserialize<DemoClass[]>(RawMsgPack);
         }
 
         [Benchmark]
-        public static DemoClass[] MessagePackLz4Block()
+        public DemoClass[] MessagePackLz4Block()
         {
             return MessagePackSerializer.Deserialize<DemoClass[]>(RawMsgPackLz4B, SerializerUtils.MpLz4BOptions);
         }
 
         [Benchmark]
-        public static DemoClass[] MessagePackLz4BlockArray()
+        public DemoClass[] MessagePackLz4BlockArray()
         {
             return MessagePackSerializer.Deserialize<DemoClass[]>(RawMsgPackLz4BA, SerializerUtils.MpLz4BaOptions);
         }
 
         [Benchmark]
-        public static DemoClass[] MemoryPack()
+        public DemoClass[] MemoryPack()
         {
             return MemoryPackSerializer.Deserialize<DemoClass[]>(RawMemoryPack)!;
         }
 
         [Benchmark]
-        public static DemoClass[] MemoryPackBrotli()
+        public DemoClass[] MemoryPackBrotli()
         {
             using var decompressor = new BrotliDecompressor();
             var decompressedBuffer = decompressor.Decompress(RawMemoryPackBrotli);
@@ -89,4 +90,5 @@ namespace 序列化协议性能对比Benchmarks
         }
 
     }
+#pragma warning restore CA1822
 }
